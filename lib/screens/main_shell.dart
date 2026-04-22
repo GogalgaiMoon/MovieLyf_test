@@ -3,6 +3,7 @@ import 'home_screen.dart';
 import 'search_screen.dart';
 import 'genre_screen.dart';
 import 'watchlist_screen.dart';
+import 'mood_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -19,6 +20,7 @@ class _MainShellState extends State<MainShell> {
     GenreScreen(),
     SearchScreen(),
     WatchlistScreen(),
+    MoodScreen(),
   ];
 
   @override
@@ -31,6 +33,7 @@ class _MainShellState extends State<MainShell> {
         unselectedItemColor: Colors.white38,
         currentIndex: _currentIndex,
         onTap: (i) => setState(() => _currentIndex = i),
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.local_fire_department_outlined),
@@ -51,6 +54,11 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.bookmark_border),
             activeIcon: Icon(Icons.bookmark),
             label: 'Watchlist',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.mood_outlined),
+            activeIcon: Icon(Icons.mood),
+            label: 'Mood',
           ),
         ],
       ),
