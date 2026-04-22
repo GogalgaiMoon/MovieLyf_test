@@ -3,6 +3,7 @@ class Movie {
   final String title;
   final String overview;
   final String posterPath;
+  final String backdropPath;
   final double voteAverage;
   final String releaseDate;
 
@@ -11,6 +12,7 @@ class Movie {
     required this.title,
     required this.overview,
     required this.posterPath,
+    required this.backdropPath,
     required this.voteAverage,
     required this.releaseDate,
   });
@@ -21,6 +23,7 @@ class Movie {
       title: json['title'] ?? 'Unknown Title',
       overview: json['overview'] ?? 'No overview available.',
       posterPath: json['poster_path'] ?? '',
+      backdropPath: json['backdrop_path'] ?? '',
       voteAverage: (json['vote_average'] ?? 0).toDouble(),
       releaseDate: json['release_date'] ?? '',
     );
@@ -28,6 +31,10 @@ class Movie {
 
   String get posterUrl => posterPath.isNotEmpty
       ? 'https://image.tmdb.org/t/p/w500$posterPath'
+      : '';
+
+  String get backdropUrl => backdropPath.isNotEmpty
+      ? 'https://image.tmdb.org/t/p/w780$backdropPath'
       : '';
 
   String get year =>
